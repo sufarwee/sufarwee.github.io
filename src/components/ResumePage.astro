@@ -14,15 +14,15 @@ const navItems = primaryNavigation(locale);
 const certificateSliderImages = p.certificateImages.slice(0, 18);
 
 const iconMap: Record<string, string> = {
-  code: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8 4 12l4 4M16 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>`,
-  search: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>`,
-  chart: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/><path d="M4 19h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>`,
-  server: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="16" height="6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h.01M8 16h.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/></svg>`,
-  spark: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></svg>`,
-  badge: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9.5 13.5-1 6 3.5-2 3.5 2-1-6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></svg>`
+  code: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8 4 12l4 4M16 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg>`,
+  chart: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M4 19h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg>`,
+  server: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="13" width="16" height="6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h.01M8 16h.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>`,
+  spark: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg>`,
+  badge: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m9.5 13.5-1 6 3.5-2 3.5 2-1-6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg>`
 };
 
-const storyIcons = ["code", "chart", "search"];
+const storyIcons = ["code", "chart", "search", "server", "badge"];
 const serviceIcons = ["search", "chart", "spark", "badge", "server", "code"];
 ---
 
@@ -230,7 +230,6 @@ const serviceIcons = ["search", "chart", "spark", "badge", "server", "code"];
               aria-label={locale === "th" ? `เปิดภาพใหญ่: ${image.title}` : `Open full certificate image: ${image.title}`}
             >
               <img src={image.src} alt={image.alt} loading="lazy" decoding="async" width="900" height="560" />
-              <span class="certificate-open-hint">{locale === "th" ? "คลิกดูภาพใหญ่" : "View full image"}</span>
             </a>
             <figcaption>
               <span>{image.category ?? (locale === "th" ? "Certificate proof" : "Certificate proof")}</span>
@@ -265,7 +264,21 @@ const serviceIcons = ["search", "chart", "spark", "badge", "server", "code"];
           {"note" in term && <p class="kg-note">{term.note}</p>}
           <div>
             {term.sameAs.map((url) => (
-              <a href={url} rel="noopener noreferrer" target="_blank">{url.includes("wikidata") ? "Wikidata" : "Wikipedia"}</a>
+              <a href={url} rel="noopener noreferrer" target="_blank">
+                {url.includes("wikidata")
+                  ? "Wikidata"
+                  : url.includes("wikipedia")
+                    ? "Wikipedia"
+                    : url.includes("agent-builder")
+                      ? "Agent Builder"
+                      : url.includes("generative-ai")
+                        ? "Generative AI"
+                        : url.includes("vertex-ai")
+                          ? "Vertex AI"
+                          : url.includes("cloud.google.com")
+                            ? "Google Cloud"
+                            : "Reference"}
+              </a>
             ))}
           </div>
         </article>
@@ -284,10 +297,10 @@ const serviceIcons = ["search", "chart", "spark", "badge", "server", "code"];
           <div class="stars" aria-label="5 out of 5">★★★★★</div>
           <h3>{review.title}</h3>
           <p>
-            {review.quote.split("\n").map((line, index) => (
+            {review.quote.split("\n").map((line, index, lines) => (
               <>
                 {index > 0 && <br />}
-                <span class={index === 0 ? "review-lead" : undefined}>{line}</span>
+                <span class={lines.length > 1 && index === 0 ? "review-lead" : undefined}>{line}</span>
               </>
             ))}
           </p>

@@ -5,7 +5,7 @@ export type RouteGroup = "resume" | "reader" | "markdown";
 
 const resolvedBaseUrl = import.meta.env.DEV
   ? "http://127.0.0.1:4321"
-  : "https://sufarwee.github.io/myprofile/";
+  : "https://sufarwee.github.io";
 
 export const site = {
   name: "Sufarwee Dunyamat",
